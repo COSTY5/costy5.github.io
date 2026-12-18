@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaustubh Bhatt | Controls &amp; Automation Engineer</title>
+<meta name="description" content="Kaustubh Bhatt is a controls and automation engineer building PLC, servo and robotics systems for pharmaceutical and industrial filling machines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel:#9fd3f2; --card:#ffffff; --ink:#0e2a47; --muted:#2c4b69; --steel:#6a99bc; --blue:#0b5394; --blue-soft:#e3f3fc; --live:#1a8f4a; --line:#7fb8dc;
+  --head:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;margin-bottom:28px;letter-spacing:-.01em}
+section{padding:72px 0;border-top:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(159,211,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+.brand{font:800 1.05rem var(--head);text-decoration:none;color:var(--ink)}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+/* hero */
+.hero{padding:64px 0 56px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1fr 250px;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:56ch;margin:20px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:#fff;color:var(--ink)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.portrait{aspect-ratio:4/5;border-radius:10px;background:#fff;color:var(--blue);display:grid;place-items:center;font:800 4rem var(--head);position:relative;overflow:hidden;border:2px solid var(--ink)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+/* ladder */
+.ladder{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px}
+.ladder svg{width:100%;height:auto;display:block}
+.ladder .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:6px}
+.ladder .cap b{color:var(--ink)}
+.rail{stroke:var(--ink);stroke-width:4}
+.w{stroke:var(--steel);stroke-width:3;fill:none;transition:stroke .15s}
+.w.on{stroke:var(--live)}
+.bar{stroke:var(--ink);stroke-width:4}
+.lbl{font:500 13px var(--body);fill:var(--muted);text-anchor:middle}
+.coil{fill:var(--card);stroke:var(--steel);stroke-width:3;transition:all .15s}
+.coil.on{fill:var(--live);stroke:var(--live)}
+.contact{cursor:pointer}
+.contact rect.hit{fill:transparent}
+.contact:hover .bar{stroke:var(--blue)}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about p{margin:0 0 16px}
+.facts{list-style:none;margin:0;padding:0;border-left:3px solid var(--blue)}
+.facts li{padding:6px 0 6px 18px}
+.facts b{display:block;font-family:var(--head)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+.card>summary,.card .pad{padding:22px 26px}
+.card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.card>summary::-webkit-details-marker{display:none}
+.card h3{font-size:1.3rem;font-weight:700}
+.role{color:var(--blue);font-weight:500}
+.when{color:var(--muted);font-size:.92rem;text-align:right}
+.gist{grid-column:1/-1;margin:4px 0 0;color:var(--ink)}
+.more{grid-column:1/-1;font-size:.92rem;font-weight:500;color:var(--blue);margin-top:6px}
+.more::after{content:" +"}
+details[open]>summary .more::after{content:" \2212"}
+.card .story{padding:0 26px 24px}
+.card .story p{margin:0 0 12px}
+.card li{margin-bottom:8px}
+.card:hover{border-color:var(--steel)}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj .card{margin:0;display:flex;flex-direction:column}
+.art{background:var(--blue-soft);border-radius:9px 9px 0 0;height:130px;display:grid;place-items:center}
+.art svg{width:120px;height:100px}
+.proj details>summary{display:block;padding:18px 22px}
+.proj .card .story{padding:0 22px 12px;font-size:.95rem}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+.skill h3{font-size:1.05rem;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--blue-soft);border-radius:5px;padding:3px 10px;font-size:.88rem}
+.edu p{margin:0 0 10px}
+.contact-box{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:40px}
+.contact-box h2{margin-bottom:12px}
+.contact-box p{color:var(--muted);margin:0 0 22px;max-width:52ch}
+.contact-box .btn{border-color:var(--ink);color:var(--ink)}
+.contact-box .btn.primary{background:var(--ink);color:#fff}
+.contact-box .btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+.contact-box .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.post{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.post:hover h3{color:var(--blue)}
+.post small{color:var(--muted)}
+footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .hero-grid,.about,.proj,.skills{grid-template-columns:1fr}
+  .portrait{max-width:200px;order:-1}
+  nav a{margin-left:14px}
+  .when{text-align:left}
+  .card>summary{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Kaustubh Bhatt</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a id="blog-link" href="#blog" hidden>Blog</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>I build the control systems that make machines fill, cap and move on time.</h1>
+      <p class="lead">Controls and automation engineer working on PLC, servo and robotics systems. Today I design filling and capping lines for pharmaceutical and beauty manufacturers at Filamatic.</p>
+      <div class="btns"><a class="btn primary" href="#experience">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <!-- Put your photo at assets/photo.jpg. Until then, initials show. -->
+    <div class="portrait" aria-label="Portrait of Kaustubh Bhatt">KB<img src="assets/photo.jpg" alt="Kaustubh Bhatt" onerror="this.remove()"></div>
+  </div>
+
+  <div class="ladder">
+    <svg viewBox="0 0 640 130" role="group" aria-label="Interactive ladder logic rung">
+      <line class="rail" x1="20" y1="10" x2="20" y2="120"/><line class="rail" x1="620" y1="10" x2="620" y2="120"/>
+      <line class="w on" x1="20" y1="70" x2="130" y2="70"/>
+      <line class="w" id="b1" x1="130" y1="70" x2="150" y2="70"/>
+      <line class="w" id="sB" x1="150" y1="70" x2="300" y2="70"/>
+      <line class="w" id="b2" x1="300" y1="70" x2="320" y2="70"/>
+      <line class="w" id="sC" x1="320" y1="70" x2="480" y2="70"/>
+      <line class="w" id="sD" x1="520" y1="70" x2="620" y2="70"/>
+      <circle class="coil" id="coil" cx="500" cy="70" r="20"/>
+      <g class="contact" id="c1" role="switch" aria-checked="false" aria-label="Start button" tabindex="0">
+        <rect class="hit" x="105" y="35" width="70" height="70"/>
+        <line class="bar" x1="130" y1="52" x2="130" y2="88"/><line class="bar" x1="150" y1="52" x2="150" y2="88"/>
+        <text class="lbl" x="140" y="32">Start</text><text class="lbl" id="t1" x="140" y="112">open</text></g>
+      <g class="contact" id="c2" role="switch" aria-checked="true" aria-label="Guard closed" tabindex="0">
+        <rect class="hit" x="275" y="35" width="70" height="70"/>
+        <line class="bar" x1="300" y1="52" x2="300" y2="88"/><line class="bar" x1="320" y1="52" x2="320" y2="88"/>
+        <text class="lbl" x="310" y="32">Guard closed</text><text class="lbl" id="t2" x="310" y="112">closed</text></g>
+      <text class="lbl" x="500" y="32">Fill</text>
+    </svg>
+    <div class="cap"><span>This is a ladder logic rung, the language I program machines in. Click the contacts.</span><span aria-live="polite">Fill output: <b id="out">OFF</b></span></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I am an electrical and controls engineer. I design the panels, wiring, PLC logic, HMIs and servo motion that turn a pile of mechanical parts into a machine a customer can run all day.</p>
+      <p>I started in automation at Autoliv, spent two years leading electronics and controls for a warehouse robotics startup, and now work on liquid filling and capping machines at Filamatic.</p>
+      <p>I hold a Master of Engineering in Robotics from the University of Maryland, so I move comfortably between factory-floor PLCs and ROS-based robots.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Now</b>Electrical / Controls Engineer, Filamatic</li>
+      <li><b>Focus</b>PLC, HMI, servo motion, intrinsically safe systems</li>
+      <li><b>Industries</b>Pharmaceutical, beauty, automotive, robotics</li>
+      <li><b>Education</b>M.Eng. Robotics, University of Maryland</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+
+  <details class="card" open><summary>
+    <div><h3>Filamatic</h3><span class="role">Electrical / Controls Engineer</span></div><div class="when">Jul 2025 to present<br>Baltimore, MD</div>
+    <p class="gist">I design the electrical brains of filling and capping machines, for customers from pharmaceutical makers to beauty brands.</p>
+    <span class="more">Read the story</span></summary>
+    <div class="story"><p>At Filamatic I own the electrical side of liquid filling and capping machines: in-line fillers, cappers, monoblocs and benchtop units. I start with the panel, wiring, servo and I/O architecture, write the PLC logic on Rockwell and Mitsubishi platforms, bring in Trio controllers so the servos move in sync, and build the PanelView HMI the operator touches all day. Then I commission the machine and keep troubleshooting until it runs the way the customer needs.</p><p>Some of the work is about doing it smarter. Careful EBOMs saved more than $20k, and redesigning standard equipment alongside our mechanical team cut design time by 20%. Some of it is about doing it safely: I engineered the intrinsically safe control system that brought a 6-head in-line filler to life. And one job meant reverse-engineering a 30-year-old machine so its owner could keep it running.</p></div></details>
+
+  <details class="card"><summary>
+    <div><h3>Kick Robotics</h3><span class="role">Electronics &amp; Controls Lead</span></div><div class="when">Jul 2023 to Jul 2025<br>Bethesda, MD</div>
+    <p class="gist">I led the electronics and controls for warehouse robots that navigate on their own, from the circuit board to the motor.</p>
+    <span class="more">Read the story</span></summary>
+    <div class="story"><p>At Kick Robotics I led electronics and controls for autonomous warehouse robots, taking them from CAD to circuit board. I designed custom PCBs in Altium with UART and I2C links to IMUs, environmental sensors and motor controllers, added MOSFET power switching to protect the motors under load, and tuned RoboClaw motor control so SLAM-based navigation became more accurate and stable.</p><p>The firmware ran in C++ on PlatformIO and talked over MQTT, so the robots could be controlled and monitored in real time.</p></div></details>
+
+  <details class="card"><summary>
+    <div><h3>Autoliv</h3><span class="role">Automation Engineering Intern</span></div><div class="when">May 2021 to Apr 2022<br>India</div>
+    <p class="gist">Helped bring an automated seatbelt assembly line to life, and kept it running 15% better.</p>
+    <span class="more">Read the story</span></summary>
+    <div class="story"><p>An early step into factory automation: helping design, build and commission a fully automated seatbelt assembly line. I programmed Allen-Bradley ControlLogix PLCs and built operator screens in FactoryTalk View SE. By chasing down PLC faults, integrating sensors and tightening error handling, I raised system uptime by 15%.</p></div></details>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="proj">
+    <details class="card"><div class="art"><svg viewBox="0 0 120 100" fill="none" stroke="#0e2a47" stroke-width="3" stroke-linecap="round"><path d="M60 88V60M40 56V28M50 52V20M60 52V16M70 54V22M80 60V34M32 66L40 56M30 66c0 14 12 22 30 22s24-8 24-22"/><g fill="#0b5394" stroke="none"><circle cx="40" cy="28" r="4"/><circle cx="50" cy="20" r="4"/><circle cx="60" cy="16" r="4"/><circle cx="70" cy="22" r="4"/><circle cx="80" cy="34" r="4"/></g></svg></div>
+      <summary><h3>Hand tracking and mimicry</h3><p class="gist">Tracks 21 points on a human hand in real time.</p><span class="more">Read the story</span></summary>
+      <div class="story"><p>Mediapipe pinpoints 21 landmarks on a human hand in real time, and ROS and Gazebo put those points to work for mimicry. Multi-threading and frame sub-sampling made the tracking 40% more efficient.</p></div></details>
+
+    <details class="card"><div class="art"><svg viewBox="0 0 120 100" fill="none" stroke="#0e2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 90h50M45 90V60L75 34M75 34l22 10"/><circle cx="45" cy="60" r="6" fill="#0b5394" stroke="none"/><circle cx="75" cy="34" r="6" fill="#0b5394" stroke="none"/><rect x="92" y="42" width="14" height="20" rx="3" fill="#ffffff"/></svg></div>
+      <summary><h3>Can stacking robot</h3><p class="gist">A robotic arm that picks up cans and stacks them.</p><span class="more">Read the story</span></summary>
+      <div class="story"><p>A ViperX300 robotic arm that picks up cans and stacks them. The pick-and-place logic runs on ROS, written in C++ and Python.</p></div></details>
+
+    <details class="card"><div class="art"><svg viewBox="0 0 120 100" fill="none" stroke="#0e2a47" stroke-width="3" stroke-linecap="round"><path d="M60 14c14 22 22 32 22 44a22 22 0 0 1-44 0c0-12 8-22 22-44z" fill="#ffffff"/><path d="M48 60a12 12 0 0 0 12 12" stroke="#0b5394"/><path d="M20 92h80"/></svg></div>
+      <summary><h3>Smart irrigation control</h3><p class="gist">Sensor-driven watering that cut water use by 30%.</p><span class="more">Read the story</span></summary>
+      <div class="story"><p>Sensors decide when the water flows. I built an automated irrigation controller in LabVIEW on an NI myRIO, and its sensor-driven logic cut water usage by 30%.</p></div></details>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>PLC and HMI</h3><div class="tags"><span>Allen-Bradley ControlLogix</span><span>Studio 5000</span><span>FactoryTalk View SE/ME</span><span>PanelView Plus</span><span>Mitsubishi PLCs</span><span>GX Works</span><span>GT Designer</span></div></div>
+    <div class="skill"><h3>Motion and drives</h3><div class="tags"><span>Trio motion controllers</span><span>TrioBASIC</span><span>Mitsubishi VFDs</span><span>AKD</span><span>RoboClaw</span></div></div>
+    <div class="skill"><h3>Programming</h3><div class="tags"><span>Ladder Logic</span><span>Structured Text</span><span>C++</span><span>Python</span><span>MATLAB</span></div></div>
+    <div class="skill"><h3>Robotics and embedded</h3><div class="tags"><span>ROS</span><span>Gazebo</span><span>OpenCV</span><span>Arduino</span><span>Raspberry Pi</span><span>PlatformIO</span><span>MQTT</span></div></div>
+    <div class="skill"><h3>Design and simulation</h3><div class="tags"><span>Altium Designer</span><span>Autodesk Inventor</span><span>Draftsight</span><span>Simulink</span><span>LabVIEW</span></div></div>
+    <div class="skill edu"><h3>Education</h3><p><b>M.Eng. Robotics</b><br>University of Maryland, College Park, May 2024</p><p><b>B.Tech. Mechatronics Engineering</b><br>NMIMS University, Mumbai, May 2022</p></div>
+  </div>
+</div></section>
+
+<!-- Hidden until you set SHOW_BLOG = true in the script below -->
+<section id="blog" hidden><div class="wrap">
+  <h2>Blog</h2>
+  <div id="posts"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact-box">
+    <h2>Let's talk</h2>
+    <p>Have a machine to automate, a controls problem to untangle or a role to discuss? Send me a note.</p>
+    <div class="btns"><a class="btn primary" href="mailto:kaustubhbhatt05@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/kaustubh-bhatt">LinkedIn</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr"></span> Kaustubh Bhatt</div></footer>
+
+<script>
+// Set to true when you are ready to launch the blog.
+const SHOW_BLOG = false;
+// Add posts here: { title, date, summary, url }
+const POSTS = [];
+
+if (SHOW_BLOG) {
+  document.getElementById('blog').hidden = false;
+  document.getElementById('blog-link').hidden = false;
+  const box = document.getElementById('posts');
+  box.innerHTML = POSTS.length ? '' : '<p>First post coming soon.</p>';
+  POSTS.forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'post'; a.href = p.url;
+    const h = document.createElement('h3'); h.textContent = p.title;
+    const s = document.createElement('small'); s.textContent = p.date;
+    const d = document.createElement('p'); d.textContent = p.summary; d.style.margin = '6px 0 0';
+    a.append(h, s, d); box.append(a);
+  });
+}
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Ladder logic demo
+const st = {c1:false, c2:true};
+const $ = id => document.getElementById(id);
+function draw(){
+  const both = st.c1 && st.c2;
+  $('b1').classList.toggle('on', st.c1); $('sB').classList.toggle('on', st.c1);
+  $('b2').classList.toggle('on', both);  $('sC').classList.toggle('on', both);
+  $('sD').classList.toggle('on', both);  $('coil').classList.toggle('on', both);
+  $('t1').textContent = st.c1 ? 'closed' : 'open';
+  $('t2').textContent = st.c2 ? 'closed' : 'open';
+  $('c1').setAttribute('aria-checked', st.c1); $('c2').setAttribute('aria-checked', st.c2);
+  $('out').textContent = both ? 'ON' : 'OFF';
+}
+['c1','c2'].forEach(k => {
+  const el = $(k);
+  const flip = () => { st[k] = !st[k]; draw(); };
+  el.addEventListener('click', flip);
+  el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+});
+draw();
+</script>
+</body>
+</html>
