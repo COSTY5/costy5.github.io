@@ -50,6 +50,21 @@ nav a:hover{color:var(--ink)}
 .lbl{font:500 13px var(--body);fill:var(--muted);text-anchor:middle}
 .coil{fill:var(--card);stroke:var(--steel);stroke-width:3;transition:all .15s}
 .coil.on{fill:var(--live);stroke:var(--live)}
+.coiltxt{font:800 16px var(--head);fill:var(--ink);text-anchor:middle;transition:fill .15s}
+.coiltxt.on{fill:#fff}
+.ladder-grid{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:center}
+.motor-box{text-align:center;border-left:1px solid var(--line);padding-left:18px}
+.motor-box svg{width:130px;height:auto}
+#fan ellipse{fill:var(--steel);transition:fill .15s}
+#fan.on ellipse{fill:var(--live)}
+#fan.on{animation:spin .5s linear infinite;transform-origin:75px 55px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{margin:4px 0 10px;font-weight:500}
+.status b{font-family:var(--head)}
+.mbtns{display:flex;gap:10px;justify-content:center}
+.mbtn{font:700 .95rem var(--head);border:0;border-radius:6px;padding:9px 18px;color:#fff;cursor:pointer;touch-action:manipulation}
+.mbtn.go{background:var(--live)}.mbtn.halt{background:#b83227}
+.mbtn:active{transform:translateY(1px);filter:brightness(.9)}
 .contact{cursor:pointer}
 .contact rect.hit{fill:transparent}
 .contact:hover .bar{stroke:var(--blue)}
@@ -101,7 +116,8 @@ details[open]>summary .more::after{content:" \2212"}
 .post small{color:var(--muted)}
 footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 @media(max-width:820px){
-  .hero-grid,.about,.proj,.skills{grid-template-columns:1fr}
+  .hero-grid,.about,.proj,.skills,.ladder-grid{grid-template-columns:1fr}
+  .motor-box{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}
   .portrait{max-width:200px;order:-1}
   nav a{margin-left:14px}
   .when{text-align:left}
@@ -131,26 +147,49 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
   </div>
 
   <div class="ladder">
-    <svg viewBox="0 0 640 130" role="group" aria-label="Interactive ladder logic rung">
-      <line class="rail" x1="20" y1="10" x2="20" y2="120"/><line class="rail" x1="620" y1="10" x2="620" y2="120"/>
-      <line class="w on" x1="20" y1="70" x2="130" y2="70"/>
-      <line class="w" id="b1" x1="130" y1="70" x2="150" y2="70"/>
-      <line class="w" id="sB" x1="150" y1="70" x2="300" y2="70"/>
-      <line class="w" id="b2" x1="300" y1="70" x2="320" y2="70"/>
-      <line class="w" id="sC" x1="320" y1="70" x2="480" y2="70"/>
-      <line class="w" id="sD" x1="520" y1="70" x2="620" y2="70"/>
-      <circle class="coil" id="coil" cx="500" cy="70" r="20"/>
-      <g class="contact" id="c1" role="switch" aria-checked="false" aria-label="Start button" tabindex="0">
-        <rect class="hit" x="105" y="35" width="70" height="70"/>
-        <line class="bar" x1="130" y1="52" x2="130" y2="88"/><line class="bar" x1="150" y1="52" x2="150" y2="88"/>
-        <text class="lbl" x="140" y="32">Start</text><text class="lbl" id="t1" x="140" y="112">open</text></g>
-      <g class="contact" id="c2" role="switch" aria-checked="true" aria-label="Guard closed" tabindex="0">
-        <rect class="hit" x="275" y="35" width="70" height="70"/>
-        <line class="bar" x1="300" y1="52" x2="300" y2="88"/><line class="bar" x1="320" y1="52" x2="320" y2="88"/>
-        <text class="lbl" x="310" y="32">Guard closed</text><text class="lbl" id="t2" x="310" y="112">closed</text></g>
-      <text class="lbl" x="500" y="32">Fill</text>
-    </svg>
-    <div class="cap"><span>This is a ladder logic rung, the language I program machines in. Click the contacts.</span><span aria-live="polite">Fill output: <b id="out">OFF</b></span></div>
+    <div class="ladder-grid">
+      <svg viewBox="0 0 640 190" role="group" aria-label="Ladder logic start and stop circuit for a motor">
+        <line class="rail" x1="20" y1="10" x2="20" y2="180"/><line class="rail" x1="620" y1="10" x2="620" y2="180"/>
+        <line class="w on" x1="20" y1="60" x2="70" y2="60"/>
+        <line class="w on" x1="70" y1="60" x2="70" y2="130"/>
+        <line class="w on" x1="70" y1="60" x2="110" y2="60"/>
+        <line class="w" id="bS" x1="110" y1="60" x2="130" y2="60"/>
+        <line class="w" id="wS" x1="130" y1="60" x2="170" y2="60"/>
+        <line class="w on" x1="70" y1="130" x2="110" y2="130"/>
+        <line class="w" id="bM" x1="110" y1="130" x2="130" y2="130"/>
+        <line class="w" id="wM" x1="130" y1="130" x2="170" y2="130"/>
+        <line class="w" id="vR" x1="170" y1="130" x2="170" y2="60"/>
+        <line class="w" id="wB" x1="170" y1="60" x2="260" y2="60"/>
+        <line class="w" id="bStop" x1="260" y1="60" x2="280" y2="60"/>
+        <line class="w" id="wC" x1="280" y1="60" x2="400" y2="60"/>
+        <circle class="coil" id="coil" cx="420" cy="60" r="20"/>
+        <text class="coiltxt" id="ct" x="420" y="66">M</text>
+        <line class="w" id="wO" x1="440" y1="60" x2="620" y2="60"/>
+        <g class="contact" id="cStart" role="button" aria-label="Start button (normally open)" tabindex="0">
+          <rect class="hit" x="95" y="30" width="50" height="60"/>
+          <line class="bar" x1="110" y1="43" x2="110" y2="77"/><line class="bar" x1="130" y1="43" x2="130" y2="77"/>
+          <text class="lbl" x="120" y="26">Start</text></g>
+        <g>
+          <line class="bar" x1="110" y1="113" x2="110" y2="147"/><line class="bar" x1="130" y1="113" x2="130" y2="147"/>
+          <text class="lbl" x="120" y="170">M seal-in</text></g>
+        <g class="contact" id="cStop" role="button" aria-label="Stop button (normally closed)" tabindex="0">
+          <rect class="hit" x="245" y="30" width="50" height="60"/>
+          <line class="bar" x1="260" y1="43" x2="260" y2="77"/><line class="bar" x1="280" y1="43" x2="280" y2="77"/>
+          <line class="bar" style="stroke-width:3" x1="252" y1="78" x2="288" y2="42"/>
+          <text class="lbl" x="270" y="26">Stop</text></g>
+        <text class="lbl" x="420" y="26">Motor</text>
+      </svg>
+      <div class="motor-box">
+        <svg viewBox="0 0 150 118" aria-hidden="true">
+          <rect x="35" y="104" width="80" height="8" rx="3" fill="#0e2a47"/>
+          <circle cx="75" cy="55" r="44" fill="#ffffff" stroke="#0e2a47" stroke-width="4"/>
+          <g id="fan"><ellipse cx="75" cy="32" rx="8" ry="17"/><ellipse cx="75" cy="32" rx="8" ry="17" transform="rotate(90 75 55)"/><ellipse cx="75" cy="32" rx="8" ry="17" transform="rotate(180 75 55)"/><ellipse cx="75" cy="32" rx="8" ry="17" transform="rotate(270 75 55)"/><circle cx="75" cy="55" r="7" fill="#0e2a47"/></g>
+        </svg>
+        <div class="status" aria-live="polite">Motor <b id="out">STOPPED</b></div>
+        <div class="mbtns"><button type="button" class="mbtn go" id="bStartBtn">Start</button><button type="button" class="mbtn halt" id="bStopBtn">Stop</button></div>
+      </div>
+    </div>
+    <div class="cap"><span>This is a start/stop circuit in ladder logic, the language I program machines in. Press <b>Start</b> and the motor latches itself on through the seal-in contact. Press <b>Stop</b> to drop it out.</span></div>
   </div>
 </div></section>
 
@@ -261,26 +300,38 @@ if (SHOW_BLOG) {
 }
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-// Ladder logic demo
-const st = {c1:false, c2:true};
+// Start/stop motor circuit (seal-in) demo
+const st = {start:false, stop:false, run:false};
+const timers = {}, since = {};
 const $ = id => document.getElementById(id);
-function draw(){
-  const both = st.c1 && st.c2;
-  $('b1').classList.toggle('on', st.c1); $('sB').classList.toggle('on', st.c1);
-  $('b2').classList.toggle('on', both);  $('sC').classList.toggle('on', both);
-  $('sD').classList.toggle('on', both);  $('coil').classList.toggle('on', both);
-  $('t1').textContent = st.c1 ? 'closed' : 'open';
-  $('t2').textContent = st.c2 ? 'closed' : 'open';
-  $('c1').setAttribute('aria-checked', st.c1); $('c2').setAttribute('aria-checked', st.c2);
-  $('out').textContent = both ? 'ON' : 'OFF';
+function update(){
+  st.run = (st.start || st.run) && !st.stop;
+  const branch = st.start || st.run;
+  const on = (id, v) => $(id).classList.toggle('on', v);
+  on('bS', st.start); on('wS', st.start);
+  on('bM', st.run); on('wM', st.run); on('vR', st.run);
+  on('wB', branch);
+  on('bStop', branch && !st.stop);
+  on('wC', st.run); on('wO', st.run); on('coil', st.run); on('ct', st.run);
+  on('fan', st.run);
+  $('out').textContent = st.run ? 'RUNNING' : 'STOPPED';
 }
-['c1','c2'].forEach(k => {
-  const el = $(k);
-  const flip = () => { st[k] = !st[k]; draw(); };
-  el.addEventListener('click', flip);
-  el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+function press(k){ clearTimeout(timers[k]); since[k] = Date.now(); st[k] = true; update(); }
+function release(k){
+  if (!st[k]) return;
+  const wait = Math.max(0, 220 - (Date.now() - since[k]));
+  timers[k] = setTimeout(() => { st[k] = false; update(); }, wait);
+}
+[['start',['cStart','bStartBtn']],['stop',['cStop','bStopBtn']]].forEach(([k, ids]) => {
+  ids.forEach(id => {
+    const el = $(id);
+    el.addEventListener('pointerdown', e => { e.preventDefault(); press(k); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => el.addEventListener(ev, () => release(k)));
+    el.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(k); } });
+    el.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(k); });
+  });
 });
-draw();
+update();
 </script>
 </body>
 </html>
